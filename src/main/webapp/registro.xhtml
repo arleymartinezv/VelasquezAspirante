@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:metadata>
+    <f:viewAction action="#{aspiranteBean.prepararRegistro}" onPostback="false"/>
+</f:metadata>
+
+<h:head>
+    <title>Registro de Aspirante</title>
+    <h:outputStylesheet library="css" name="estilos.css"/>
+</h:head>
+
+<h:body>
+    <div class="topbar">
+        <span class="topbar-logo">UD</span>
+        <span class="topbar-titulo">Universidad Distrital Francisco José de Caldas</span>
+    </div>
+
+    <div class="pagina-formulario">
+        <h:form id="formRegistro">
+
+            <p:growl id="growlMensajes" showDetail="true" life="5000"/>
+
+            <p:card styleClass="card-formulario">
+                <f:facet name="header">
+                    <div class="card-header-form">
+                        <i class="pi pi-user-plus" style="font-size:1.8rem; color:#1565C0;"></i>
+                        <span class="titulo-form">Formulario de Registro de Aspirante</span>
+                    </div>
+                </f:facet>
+
+                <p:panel rendered="#{not empty aspiranteBean.mensaje}"
+                         styleClass="panel-exito">
+                    <i class="pi pi-check-circle"></i>
+                    <h:outputText value="#{aspiranteBean.mensaje}"/>
+                </p:panel>
+
+                <div class="grid-formulario">
+
+                    <div class="campo-grupo">
+                        <p:outputLabel for="identificacion" value="Identificación" styleClass="etiqueta"/>
+                        <p:inputText id="identificacion"
+                                     value="#{aspiranteBean.aspirante.identificacion}"
+                                     required="true"
+                                     requiredMessage="La identificación es obligatoria"
+                                     validatorMessage="Solo se permiten números"
+                                     placeholder="Ej: 1020304050"
+                                     styleClass="campo-input">
+                            <f:validateRegex pattern="^[0-9]+$"/>
+                        </p:inputText>
+                        <p:message for="identificacion" styleClass="msg-error"/>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <p:outputLabel for="nombres" value="Nombres" styleClass="etiqueta"/>
+                        <p:inputText id="nombres"
+                                     value="#{aspiranteBean.aspirante.nombres}"
+                                     required="true"
+                                     requiredMessage="Los nombres son obligatorios"
+                                     validatorMessage="Solo se permiten letras"
+                                     placeholder="Ej: Brayan Arley"
+                                     styleClass="campo-input">
+                            <f:validateRegex pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"/>
+                        </p:inputText>
+                        <p:message for="nombres" styleClass="msg-error"/>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <p:outputLabel for="apellidos" value="Apellidos" styleClass="etiqueta"/>
+                        <p:inputText id="apellidos"
+                                     value="#{aspiranteBean.aspirante.apellidos}"
+                                     required="true"
+                                     requiredMessage="Los apellidos son obligatorios"
+                                     validatorMessage="Solo se permiten letras"
+                                     placeholder="Ej: Velásquez Martínez"
+                                     styleClass="campo-input">
+                            <f:validateRegex pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"/>
+                        </p:inputText>
+                        <p:message for="apellidos" styleClass="msg-error"/>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <p:outputLabel for="correo" value="Correo Electrónico" styleClass="etiqueta"/>
+                        <p:inputText id="correo"
+                                     value="#{aspiranteBean.aspirante.correo}"
+                                     required="true"
+                                     requiredMessage="El correo es obligatorio"
+                                     validatorMessage="Ingrese un correo válido (ejemplo@dominio.com)"
+                                     placeholder="Ej: correo@udistrital.edu.co"
+                                     styleClass="campo-input">
+                            <f:validateRegex pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"/>
+                        </p:inputText>
+                        <p:message for="correo" styleClass="msg-error"/>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <p:outputLabel for="telefono" value="Teléfono" styleClass="etiqueta"/>
+                        <p:inputText id="telefono"
+                                     value="#{aspiranteBean.aspirante.telefono}"
+                                     required="true"
+                                     requiredMessage="El teléfono es obligatorio"
+                                     validatorMessage="Solo se permiten números"
+                                     placeholder="Ej: 3001234567"
+                                     styleClass="campo-input">
+                            <f:validateRegex pattern="^[0-9]+$"/>
+                        </p:inputText>
+                        <p:message for="telefono" styleClass="msg-error"/>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <p:outputLabel for="programa" value="Programa Académico" styleClass="etiqueta"/>
+                        <p:selectOneMenu id="programa"
+                                         value="#{aspiranteBean.programaSeleccionado}"
+                                         required="true"
+                                         requiredMessage="Debe seleccionar un programa académico"
+                                         styleClass="campo-select">
+                            <f:selectItem itemLabel="— Seleccione un programa —"
+                                          itemValue=""
+                                          noSelectionOption="true"/>
+                            <f:selectItems value="#{aspiranteBean.programas}"
+                                           var="prog"
+                                           itemLabel="#{prog.codigo} - #{prog.nombrePrograma}"
+                                           itemValue="#{prog.codigo}"/>
+                        </p:selectOneMenu>
+                        <p:message for="programa" styleClass="msg-error"/>
+                    </div>
+
+                </div>
+
+                <f:facet name="footer">
+                    <div class="botones-formulario">
+                        <p:commandButton id="btnRegistrar"
+                                         value="Registrar"
+                                         icon="pi pi-save"
+                                         action="#{aspiranteBean.registrar()}"
+                                         update="formRegistro"
+                                         styleClass="btn-registrar"/>
+                        <p:button value="Volver al Inicio"
+                                  icon="pi pi-home"
+                                  outcome="index"
+                                  styleClass="btn-volver"/>
+                    </div>
+                </f:facet>
+            </p:card>
+
+        </h:form>
+    </div>
+
+    <div class="footer">
+        Brayan Arley Velásquez Martínez · Programación Avanzada | Grupo 302 · Universidad Distrital, 2026
+    </div>
+</h:body>
+</html>

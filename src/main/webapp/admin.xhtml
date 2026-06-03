@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Brayan Arley Velásquez Martínez - VelasquezAspirante con PrimeFaces -->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Administrador - Listado de Aspirantes</title>
+    <h:outputStylesheet library="css" name="estilos.css"/>
+</h:head>
+
+<h:body>
+
+    <div class="topbar">
+        <span class="topbar-logo">UD</span>
+        <span class="topbar-titulo">Universidad Distrital Francisco José de Caldas</span>
+    </div>
+
+    <div class="pagina-admin">
+        <h:form id="formAdmin">
+
+            <p:growl id="growlAdmin" showDetail="false" life="4000"/>
+
+            <p:card styleClass="card-admin">
+                <f:facet name="header">
+                    <div class="card-header-admin">
+                        <i class="pi pi-table" style="font-size:1.8rem; color:#1565C0;"></i>
+                        <span class="titulo-admin">Vista Administrador — Aspirantes Registrados</span>
+                    </div>
+                </f:facet>
+
+                <p:dataTable id="tablaAspirantes"
+                             value="#{aspiranteBean.listaAspirantes}"
+                             var="asp"
+                             rowIndexVar="rowIndex"
+                             paginator="true"
+                             rows="8"
+                             paginatorPosition="bottom"
+                             paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,8,10,20"
+                             emptyMessage="No hay aspirantes registrados aún."
+                             styleClass="tabla-pf"
+                             style="width:100%;"
+                             stripedRows="true"
+                             showGridlines="true"
+                             scrollable="true"
+                             scrollWidth="100%">
+
+                    <p:column headerText="#"
+                              style="width:48px; text-align:center; font-weight:700; color:#555;">
+                        <h:outputText value="#{rowIndex + 1}"/>
+                    </p:column>
+
+                    <p:column headerText="Identificación"
+                              style="width:130px;"
+                              sortBy="#{asp.identificacion}">
+                        <h:outputText value="#{asp.identificacion}"/>
+                    </p:column>
+
+                    <p:column headerText="Nombres"
+                              style="width:130px;"
+                              sortBy="#{asp.nombres}">
+                        <h:outputText value="#{asp.nombres}"/>
+                    </p:column>
+
+                    <p:column headerText="Apellidos"
+                              style="width:140px;"
+                              sortBy="#{asp.apellidos}">
+                        <h:outputText value="#{asp.apellidos}"/>
+                    </p:column>
+
+                    <p:column headerText="Correo Electrónico"
+                              style="width:210px;">
+                        <h:outputText value="#{asp.correo}"
+                                      style="word-break:break-all; font-size:0.82rem;"/>
+                    </p:column>
+
+                    <p:column headerText="Teléfono"
+                              style="width:115px; text-align:center;">
+                        <h:outputText value="#{asp.telefono}"/>
+                    </p:column>
+
+                    <p:column headerText="Programa Académico"
+                              style="width:220px;"
+                              sortBy="#{asp.programaAcademico.nombrePrograma}">
+                        <h:outputText value="#{asp.programaAcademico.codigo} - #{asp.programaAcademico.nombrePrograma}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha Registro"
+                              style="width:110px; text-align:center;"
+                              sortBy="#{asp.fechaRegistro}">
+                        <h:outputText value="#{asp.fechaRegistro}">
+                            <f:convertDateTime pattern="dd/MM/yyyy" type="localDate"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Acción"
+                              style="width:110px; text-align:center;">
+                        <p:commandButton value="Eliminar"
+                                         icon="pi pi-trash"
+                                         styleClass="btn-eliminar-pf"
+                                         action="#{aspiranteBean.eliminar(asp.identificacion)}"
+                                         update="formAdmin"
+                                         ajax="true">
+                            <p:confirm header="Confirmar eliminación"
+                                       message="¿Eliminar al aspirante #{asp.nombres} #{asp.apellidos}?"
+                                       icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+
+                <f:facet name="footer">
+                    <div class="botones-admin">
+                        <p:button value="Registrar Nuevo Aspirante"
+                                  icon="pi pi-user-plus"
+                                  outcome="registro"
+                                  styleClass="btn-nuevo-admin"/>
+                        <p:button value="Volver al Inicio"
+                                  icon="pi pi-home"
+                                  outcome="index"
+                                  styleClass="btn-inicio-admin"/>
+                        <p:commandButton value="Limpiar Todo"
+                                         icon="pi pi-trash"
+                                         styleClass="btn-limpiar-admin"
+                                         action="#{aspiranteBean.limpiarTodo()}"
+                                         update="formAdmin"
+                                         ajax="true"
+                                         rendered="#{not empty aspiranteBean.listaAspirantes}">
+                            <p:confirm header="Confirmar acción"
+                                       message="¿Eliminar TODOS los registros de aspirantes?"
+                                       icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+                    </div>
+                </f:facet>
+
+            </p:card>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade"
+                             responsive="true" width="360">
+                <p:commandButton value="Sí, confirmar"
+                                 type="button"
+                                 styleClass="ui-confirmdialog-yes btn-confirm-yes"
+                                 icon="pi pi-check"/>
+                <p:commandButton value="Cancelar"
+                                 type="button"
+                                 styleClass="ui-confirmdialog-no btn-confirm-no"
+                                 icon="pi pi-times"/>
+            </p:confirmDialog>
+
+        </h:form>
+    </div>
+
+    <div class="footer">
+        Brayan Arley Velásquez Martínez · Programación Avanzada | Grupo 302 · Universidad Distrital, 2026
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,339 @@
+/* ============================================================
+   VelasquezAspirante — Estilos personalizados para PrimeFaces
+   Brayan Arley Velásquez Martínez · Programación Avanzada 2026
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #EEF2F7;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 60px;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ===== BARRA SUPERIOR ===== */
+.topbar {
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    color: white;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.topbar-logo {
+    background-color: #FDD835;
+    color: #0D47A1;
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+    border-radius: 5px;
+    letter-spacing: 1px;
+}
+.topbar-titulo {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    opacity: 0.95;
+}
+
+/* ===== PÁGINA INICIO ===== */
+.pagina-inicio {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+.card-bienvenida {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12) !important;
+    overflow: hidden;
+}
+.card-header-custom {
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+    padding: 30px 20px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.titulo-sistema {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.3;
+}
+.subtitulo-sistema {
+    color: rgba(255,255,255,0.82);
+    font-size: 0.88rem;
+    margin: 0;
+}
+.descripcion-sistema { padding: 16px 0; }
+.lista-funciones {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.lista-funciones li {
+    padding: 8px 0;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #EEF2F7;
+}
+.lista-funciones li:last-child { border-bottom: none; }
+.form-botones-inicio {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 0;
+    flex-wrap: wrap;
+}
+.btn-inicio-primario.ui-button {
+    background: #1565C0 !important;
+    border-color: #1565C0 !important;
+    font-weight: 600 !important;
+    padding: 10px 24px !important;
+    border-radius: 6px !important;
+}
+.btn-inicio-primario.ui-button:hover { background: #0D47A1 !important; border-color: #0D47A1 !important; }
+.btn-inicio-secundario.ui-button {
+    background: #27AE60 !important;
+    border-color: #27AE60 !important;
+    font-weight: 600 !important;
+    padding: 10px 24px !important;
+    border-radius: 6px !important;
+}
+.btn-inicio-secundario.ui-button:hover { background: #219A52 !important; border-color: #219A52 !important; }
+
+/* ===== PÁGINA FORMULARIO ===== */
+.pagina-formulario {
+    display: flex;
+    justify-content: center;
+    padding: 35px 20px;
+}
+.card-formulario {
+    width: 100%;
+    max-width: 620px;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12) !important;
+    overflow: hidden;
+}
+.card-header-form {
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.titulo-form { color: white; font-size: 1.15rem; font-weight: 700; }
+.panel-exito {
+    background-color: #E8F5E9 !important;
+    border: 1px solid #A5D6A7 !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 18px !important;
+    color: #1B5E20 !important;
+    font-weight: 600 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.grid-formulario { display: flex; flex-direction: column; gap: 16px; padding: 4px 0; }
+.campo-grupo { display: flex; flex-direction: column; gap: 5px; }
+.etiqueta { font-weight: 600 !important; color: #2C3E50 !important; font-size: 0.88rem !important; }
+.campo-input.ui-inputtext {
+    width: 100% !important;
+    border-radius: 6px !important;
+    border: 1px solid #BDC3C7 !important;
+    padding: 10px 12px !important;
+    font-size: 0.92rem !important;
+    transition: border-color 0.2s !important;
+}
+.campo-input.ui-inputtext:focus {
+    border-color: #1976D2 !important;
+    box-shadow: 0 0 0 2px rgba(25,118,210,0.15) !important;
+    outline: none !important;
+}
+.campo-select { width: 100% !important; }
+.campo-select .ui-selectonemenu { width: 100% !important; }
+.msg-error { color: #E53935 !important; font-size: 0.8rem !important; }
+.botones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 6px 0;
+    flex-wrap: wrap;
+}
+.btn-registrar.ui-button {
+    background: #1565C0 !important; border-color: #1565C0 !important;
+    font-weight: 600 !important; padding: 10px 22px !important; border-radius: 6px !important;
+}
+.btn-registrar.ui-button:hover { background: #0D47A1 !important; border-color: #0D47A1 !important; }
+.btn-volver.ui-button {
+    background: #78909C !important; border-color: #78909C !important;
+    font-weight: 600 !important; padding: 10px 22px !important; border-radius: 6px !important;
+}
+.btn-volver.ui-button:hover { background: #546E7A !important; border-color: #546E7A !important; }
+
+/* ===================================================
+   PÁGINA ADMINISTRADOR — layout de ancho completo
+   =================================================== */
+.pagina-admin {
+    padding: 28px 24px;
+    /* Sin max-width: ocupa todo el viewport disponible */
+}
+
+.card-admin {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12) !important;
+    overflow: hidden;
+}
+
+/* Cabecera de la card admin */
+.card-header-admin {
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.titulo-admin { color: white; font-size: 1.15rem; font-weight: 700; }
+
+/* ===== TABLA PRIMEFACES — proporciones de columnas ===== */
+
+/*
+   La tabla usa scrollable="true" scrollWidth="100%" en XHTML.
+   Aquí controlamos tipografía, colores y encabezados.
+*/
+
+/* Encabezado de columnas */
+.tabla-pf .ui-datatable-thead > tr > th {
+    background-color: #1565C0 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+    padding: 10px 10px 6px !important;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+/* Iconos de ordenamiento en blanco */
+.tabla-pf .ui-sortable-column-icon {
+    color: rgba(255,255,255,0.75) !important;
+}
+.tabla-pf .ui-sortable-column.ui-state-active .ui-sortable-column-icon {
+    color: #FDD835 !important;
+}
+
+/* Inputs de filtro dentro del encabezado */
+.tabla-pf .ui-column-filter {
+    width: 100% !important;
+    margin-top: 4px !important;
+    padding: 4px 6px !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(255,255,255,0.45) !important;
+    background: rgba(255,255,255,0.15) !important;
+    color: #fff !important;
+    font-size: 0.78rem !important;
+}
+.tabla-pf .ui-column-filter::placeholder { color: rgba(255,255,255,0.6) !important; }
+.tabla-pf .ui-column-filter:focus {
+    outline: none !important;
+    border-color: #FDD835 !important;
+    background: rgba(255,255,255,0.22) !important;
+}
+
+/* Celdas de datos */
+.tabla-pf .ui-datatable-tbody > tr > td {
+    font-size: 0.85rem !important;
+    padding: 10px 10px !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid #E8ECF0 !important;
+    word-break: break-word;
+}
+
+/* Filas alternas */
+.tabla-pf .ui-datatable-even { background-color: #F4F7FB !important; }
+.tabla-pf .ui-datatable-odd  { background-color: #FFFFFF  !important; }
+.tabla-pf .ui-datatable-row:hover { background-color: #DEEEFF !important; }
+
+/* Paginador solo abajo */
+.tabla-pf .ui-paginator {
+    background-color: #F8FAFF !important;
+    border-top: 1px solid #E0E7EF !important;
+    padding: 10px !important;
+}
+.tabla-pf .ui-paginator .ui-paginator-page.ui-state-active {
+    background-color: #1565C0 !important;
+    border-color: #1565C0 !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+}
+
+/* ===== BOTÓN ELIMINAR EN TABLA ===== */
+.btn-eliminar-pf.ui-button {
+    background: #E53935 !important;
+    border-color: #E53935 !important;
+    font-size: 0.78rem !important;
+    padding: 5px 10px !important;
+    border-radius: 5px !important;
+    white-space: nowrap;
+}
+.btn-eliminar-pf.ui-button:hover { background: #C62828 !important; border-color: #C62828 !important; }
+
+/* ===== BOTONES DE ACCIONES (footer card admin) ===== */
+.botones-admin {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 0;
+    flex-wrap: wrap;
+}
+.btn-nuevo-admin.ui-button {
+    background: #1565C0 !important; border-color: #1565C0 !important;
+    font-weight: 600 !important; padding: 10px 20px !important; border-radius: 6px !important;
+}
+.btn-nuevo-admin.ui-button:hover { background: #0D47A1 !important; border-color: #0D47A1 !important; }
+.btn-inicio-admin.ui-button {
+    background: #78909C !important; border-color: #78909C !important;
+    font-weight: 600 !important; padding: 10px 20px !important; border-radius: 6px !important;
+}
+.btn-inicio-admin.ui-button:hover { background: #546E7A !important; border-color: #546E7A !important; }
+.btn-limpiar-admin.ui-button {
+    background: #E67E22 !important; border-color: #E67E22 !important;
+    font-weight: 600 !important; padding: 10px 20px !important; border-radius: 6px !important;
+}
+.btn-limpiar-admin.ui-button:hover { background: #CA6F1E !important; border-color: #CA6F1E !important; }
+
+/* Confirm dialog */
+.btn-confirm-yes.ui-button { background: #1565C0 !important; border-color: #1565C0 !important; }
+.btn-confirm-no.ui-button  { background: #78909C !important; border-color: #78909C !important; }
+
+/* ===== FOOTER FIJO ===== */
+.footer {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #2C3E50 0%, #1A252F 100%);
+    color: #ECF0F1;
+    text-align: center;
+    padding: 11px 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    z-index: 999;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.2);
+}

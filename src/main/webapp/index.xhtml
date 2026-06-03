@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>VelasquezAspirante - Sistema de Registro</title>
+    <h:outputStylesheet library="css" name="estilos.css"/>
+</h:head>
+
+<h:body>
+    <div class="topbar">
+        <span class="topbar-logo">UD</span>
+        <span class="topbar-titulo">Universidad Distrital Francisco José de Caldas</span>
+    </div>
+
+    <div class="pagina-inicio">
+        <p:card styleClass="card-bienvenida">
+            <f:facet name="header">
+                <div class="card-header-custom">
+                    <i class="pi pi-users" style="font-size:2.5rem; color:#1565C0;"></i>
+                    <h2 class="titulo-sistema">Sistema de Registro de Aspirantes</h2>
+                    <p class="subtitulo-sistema">
+                        Programación Avanzada — Grupo 302 · 2026
+                    </p>
+                </div>
+            </f:facet>
+
+            <div class="descripcion-sistema">
+                <p:panel header="¿Qué puedes hacer aquí?" toggleable="false" styleClass="panel-info">
+                    <ul class="lista-funciones">
+                        <li><i class="pi pi-check-circle" style="color:#27AE60;"></i>
+                            Registrar nuevos aspirantes con sus datos personales</li>
+                        <li><i class="pi pi-check-circle" style="color:#27AE60;"></i>
+                            Seleccionar el programa académico de interés</li>
+                        <li><i class="pi pi-check-circle" style="color:#27AE60;"></i>
+                            Consultar y gestionar el listado de aspirantes registrados</li>
+                    </ul>
+                </p:panel>
+            </div>
+
+            <f:facet name="footer">
+                <h:form styleClass="form-botones-inicio">
+                    <p:commandButton value="Registrar Aspirante"
+                                     icon="pi pi-user-plus"
+                                     action="registro?faces-redirect=true"
+                                     styleClass="btn-inicio-primario"
+                                     ajax="false"/>
+                    <p:commandButton value="Vista Administrador"
+                                     icon="pi pi-table"
+                                     action="admin?faces-redirect=true"
+                                     styleClass="btn-inicio-secundario"
+                                     ajax="false"/>
+                </h:form>
+            </f:facet>
+        </p:card>
+    </div>
+
+    <div class="footer">
+        Brayan Arley Velásquez Martínez · Programación Avanzada | Grupo 302 · Universidad Distrital, 2026
+    </div>
+</h:body>
+</html>
